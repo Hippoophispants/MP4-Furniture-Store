@@ -1,0 +1,49 @@
+id,name,category,price_php,description,image_query,image_filename
+BED-01,Nesta Bed Frame,Beds,8990,Single wooden bed frame in white pine with slatted base and curved headboard.,white wooden single bed frame,bed-01.jpg
+BED-02,Alvar Bed Frame,Beds,15900,Double upholstered bed frame in light grey fabric with wooden legs.,grey upholstered double bed frame,bed-02.jpg
+BED-03,Kiva Bed Frame,Beds,21900,Queen size bed frame with dark oak finish and storage drawers underneath.,oak bed frame storage drawers,bed-03.jpg
+BED-04,Solen Bed Frame,Beds,12500,Metal platform bed frame in matte black with steel slats and headboard.,black metal platform bed frame,bed-04.jpg
+BED-05,Maren Bed Frame,Beds,24900,King size bed frame in walnut veneer with padded headboard and side rails.,walnut king bed frame headboard,bed-05.jpg
+BED-06,Lind Bed Frame,Beds,6500,Toddler bed frame in white painted birch with low guard rails on both sides.,white toddler bed guard rails,bed-06.jpg
+MAT-01,Vika Foam Mattress,Mattresses,5990,Single foam mattress 15 cm thick with removable washable white cover.,white foam mattress bedroom,mattress-01.jpg
+MAT-02,Runa Spring Mattress,Mattresses,12400,Double bonnell spring mattress with quilted grey cover and medium firm support.,spring mattress double bed,mattress-02.jpg
+MAT-03,Tova Memory Foam Mattress,Mattresses,18900,Queen memory foam mattress 20 cm thick with breathable knitted cover.,memory foam mattress bedroom,mattress-03.jpg
+MAT-04,Nils Latex Mattress,Mattresses,15900,Full latex mattress with organic cotton cover and firm density core.,latex mattress white bedroom,mattress-04.jpg
+MAT-05,Ella Crib Mattress,Mattresses,3290,Baby crib mattress in white waterproof vinyl with firm foam core.,white crib mattress nursery,mattress-05.jpg
+MAT-06,Bo Futon Mattress,Mattresses,7490,Tri-fold futon mattress in navy cotton twill for floor or frame use.,navy futon mattress,mattress-06.jpg
+SOF-01,Lova Two-Seater Sofa,Sofas & Sectionals,18900,Two-seater sofa in light grey woven fabric with tapered wooden legs.,grey two seater sofa,sofa-01.jpg
+SOF-02,Ester Three-Seater Sofa,Sofas & Sectionals,27500,Three-seater sofa in dark green velvet with removable back cushions.,green velvet three seater sofa,sofa-02.jpg
+SOF-03,Finn Sectional Sofa,Sofas & Sectionals,34900,L-shaped sectional sofa in beige linen fabric with right side chaise.,beige l shaped sectional sofa,sofa-03.jpg
+SOF-04,Milo Sofa Bed,Sofas & Sectionals,15900,Convertible sofa bed in charcoal fabric with fold-flat sleeping position.,grey convertible sofa bed,sofa-04.jpg
+SOF-05,Aya Loveseat,Sofas & Sectionals,10900,Compact loveseat in mustard yellow fabric with rounded armrests and wooden feet.,yellow loveseat small sofa,sofa-05.jpg
+SOF-06,Orm Leather Sofa,Sofas & Sectionals,32900,Three-seater sofa in brown top-grain leather with stitched seat cushions.,brown leather sofa living room,sofa-06.jpg
+CHR-01,Tage Dining Chair,Chairs,2490,Dining chair in natural oak with curved backrest and woven seat.,oak dining chair wooden,chair-01.jpg
+CHR-02,Nova Office Chair,Chairs,6490,Office chair in black mesh with adjustable height and five-wheel base.,black mesh office chair,chair-02.jpg
+CHR-03,Pia Armchair,Chairs,4890,Armchair in light beige boucle fabric with black metal legs.,beige boucle armchair,chair-03.jpg
+CHR-04,Sten Folding Chair,Chairs,890,Folding chair in white plastic with steel frame for indoor or outdoor use.,white plastic folding chair,chair-04.jpg
+CHR-05,Elin Rocking Chair,Chairs,5990,Rocking chair in white painted wood with curved runners and slatted back.,white wooden rocking chair,chair-05.jpg
+CHR-06,Viggo Bar Stool,Chairs,3290,Bar stool in black metal with round wooden seat and footrest.,black metal bar stool,chair-06.jpg
+TBL-01,Brix Coffee Table,Tables,3990,Rectangular coffee table in white oak veneer with lower storage shelf.,white oak coffee table,table-01.jpg
+TBL-02,Alva Dining Table,Tables,12900,Dining table in dark walnut finish seating four with sturdy square legs.,walnut dining table four seats,table-02.jpg
+TBL-03,Nova Side Table,Tables,1890,Round side table in black steel with three legs and matte finish.,black round side table,table-03.jpg
+TBL-04,Kian Extendable Table,Tables,15900,Extendable dining table in white laminate seating six to eight people.,white extendable dining table,table-04.jpg
+TBL-05,Lumi Nesting Tables,Tables,2690,Set of two nesting tables in light bamboo with rounded edges.,bamboo nesting tables set,table-05.jpg
+TBL-06,Eyvind Console Table,Tables,7490,Narrow console table in grey wood with two drawers and metal handles.,grey console table hallway,table-06.jpg
+DSK-01,Alrik Writing Desk,Desks,5490,Writing desk in white painted wood with one drawer and cable outlet.,white writing desk drawer,desk-01.jpg
+DSK-02,Nord Standing Desk,Desks,17900,Height-adjustable standing desk with black steel frame and oak top.,height adjustable standing desk,desk-02.jpg
+DSK-03,Sven Corner Desk,Desks,12900,Corner desk in dark grey laminate with open storage shelves beneath.,grey corner desk shelves,desk-03.jpg
+DSK-04,Isa Computer Desk,Desks,3890,Computer desk in black wood with keyboard tray and lower shelf.,black computer desk,desk-04.jpg
+DSK-05,Tage Secretary Desk,Desks,8900,Secretary desk in natural pine with fold-down front and small drawers.,pine secretary desk,desk-05.jpg
+DSK-06,Milo Kids Desk,Desks,3290,Children desk in light blue with rounded corners and adjustable height legs.,blue kids desk,desk-06.jpg
+CAB-01,Lova Two-Door Wardrobe,Cabinets & Wardrobes,12900,Two-door wardrobe in white particleboard with hanging rail and two shelves.,white two door wardrobe,cabinet-01.jpg
+CAB-02,Sten Filing Cabinet,Cabinets & Wardrobes,5490,Three-drawer filing cabinet in grey steel with lock and label holders.,grey metal filing cabinet,cabinet-02.jpg
+CAB-03,Ester Sideboard,Cabinets & Wardrobes,9900,Sideboard in walnut veneer with four doors and adjustable interior shelves.,walnut sideboard cabinet,cabinet-03.jpg
+CAB-04,Pia Shoe Cabinet,Cabinets & Wardrobes,2990,Shoe cabinet in white with two flip drawers holding twelve pairs.,white shoe cabinet,cabinet-04.jpg
+CAB-05,Finn Sliding Wardrobe,Cabinets & Wardrobes,15900,Sliding-door wardrobe in light oak finish with mirror panel and six shelves.,sliding door wardrobe mirror,cabinet-05.jpg
+CAB-06,Milo Bedside Cabinet,Cabinets & Wardrobes,2590,Bedside cabinet in white with one drawer and open lower compartment.,white bedside table drawer,cabinet-06.jpg
+SHF-01,Brix Bookcase,Shelves & Bookcases,3990,Five-tier bookcase in white particleboard with open back and fixed shelves.,white five tier bookcase,shelf-01.jpg
+SHF-02,Alva Wall Shelf,Shelves & Bookcases,1290,Set of two wall shelves in natural oak with hidden metal brackets.,oak wall shelves set,shelf-02.jpg
+SHF-03,Nova Cube Shelf,Shelves & Bookcases,2590,Cube storage shelf with nine compartments in white for organizing books.,white cube storage shelf,shelf-03.jpg
+SHF-04,Kian Ladder Shelf,Shelves & Bookcases,3490,Ladder shelf in black metal with four oak tiers and wall fixing.,black ladder shelf wood,shelf-04.jpg
+SHF-05,Lumi Corner Shelf,Shelves & Bookcases,1890,Corner shelf unit in white wood with four triangular tiers.,white corner shelf unit,shelf-05.jpg
+SHF-06,Eyvind Low Bookcase,Shelves & Bookcases,5490,Low bookcase in grey wood with three wide shelves and solid base.,grey low bookcase,shelf-06.jpg
