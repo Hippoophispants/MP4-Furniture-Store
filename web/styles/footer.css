@@ -1,0 +1,39 @@
+footer {
+    width: 100%;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 66px;
+    padding: 0 30px;
+    background: #e3e1e1;
+    color: #888;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.footer-info {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.footer-info strong {
+    color: #777;
+    font-weight: 700;
+}
+
+@media (max-width: 520px) {
+    .footer {
+        min-height: 58px;
+        padding: 0 16px;
+        font-size: 11px;
+    }
+
+    .footer-info {
+        gap: 14px;
+    }
+}

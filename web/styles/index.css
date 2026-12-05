@@ -1,0 +1,35 @@
+.visitor-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 16px auto;
+    color: #555;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.visitor-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 44px;
+    border-radius: 999px;
+    background: #e3e1e1;
+    font-size: 16px;
+}
+
+@media (max-width: 520px) {
+    .visitor-counter {
+        gap: 6px;
+        font-size: 16px;
+    }
+
+    .visitor-count {
+        width: 72px;
+        height: 40px;
+        font-size: 16px;
+    }
+}

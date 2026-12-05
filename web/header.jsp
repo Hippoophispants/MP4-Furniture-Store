@@ -4,41 +4,30 @@
     Author     : Nitro V15
 --%>
 
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <link rel="stylesheet" href="./styles/header.css?v=5">
-        <title>JSP Page</title>
-    </head>
-    <body>
-        <header class="header">
-            <div class="left bar">
-                <div class="navigation">
-                    <div class="pages">   
-                        <a href="index.jsp" class="nav-link">HOME</a>   
-                        <a href="products.jsp" class="nav-link">PRODUCTS</a>
-                    </div>
-                    <div class="search">
-                        <img src="../web/assets/images/search.png" alt="Search" class="search-icon">
-                        <input type="search" placeholder="What are you looking for?" aria-label="Search products">
-                    </div>
-                </div>
-                <p>ABAD, Emmanuel James / ABELLA, Chris Mackenzie / COSTALES, Joven Augustus</p>
+<header class="header">
+    <div class="left bar">
+        <div class="navigation">
+            <div class="pages">
+                <a href="index.jsp" class="nav-link">HOME</a>
+                <a href="products.jsp" class="nav-link">PRODUCTS</a>
             </div>
-            <div class="profile">
-                <div class="profile-bar">
-                    <a href="cart.jsp"><img src="../web/assets/images/cart.png" alt="Cart" class="profile-image"></a>
-                    <div class="signin-group">
-                        <div class="signin">
-                            <img src="../web/assets/images/profile.png" alt="Profile" class="profile-image">
-                            <a href="signin.jsp">SIGN IN</a>
-                        </div>
-                        <p>ICS2608 / 2CSC</p>
-                    </div>
-                </div>
+            <div class="search">
+                <img src="<%= request.getContextPath() %>/assets/images/search.png" alt="Search" class="search-icon">
+                <input type="search" placeholder="What are you looking for?" aria-label="Search products">
             </div>
-        </header>
-    </body>
-</html>
+        </div>
+        <p>${applicationScope.members}</p>
+    </div>
+    <div class="profile">
+        <div class="profile-bar">
+            <a href="cart.jsp"><img src="<%= request.getContextPath() %>/assets/images/cart.png" alt="Cart" class="profile-image"></a>
+            <div class="signin-group">
+                <div class="signin">
+                    <img src="<%= request.getContextPath() %>/assets/images/profile.png" alt="Profile" class="profile-image">
+                    <a href="signin.jsp">SIGN IN</a>
+                </div>
+                <p>${applicationScope.course}</p>
+            </div>
+        </div>
+    </div>
+</header>

@@ -4,14 +4,14 @@
     Author     : Nitro V15
 --%>
 
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
-    </head>
-    <body>
-        <h1>Hello World!</h1>
-    </body>
-</html>
+<footer>
+    <div class="footer">
+        <div class="date-time">
+            <span class="date-text">${applicationScope.appDate}</span>
+        </div>
+        <div class="footer-info">
+            <span>${applicationScope.footerInfo}</span>
+            <strong>${applicationScope.mpId}</strong>
+        </div>
+    </div>
+</footer>
