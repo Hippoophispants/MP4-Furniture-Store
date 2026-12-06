@@ -15,10 +15,12 @@
                 <a href="index.jsp" class="nav-link">HOME</a>
                 <a href="products.jsp" class="nav-link">PRODUCTS</a>
             </div>
-            <div class="search">
-                <img src="<%= request.getContextPath() %>/assets/images/search.png" alt="Search" class="search-icon">
-                <input type="search" placeholder="What are you looking for?" aria-label="Search products">
-            </div>
+            <form class="search" action="<%= request.getContextPath() %>/products.jsp" method="get" role="search">
+                <button class="search-submit" type="submit" aria-label="Search products">
+                    <img src="<%= request.getContextPath() %>/assets/images/search.png" alt="" class="search-icon">
+                </button>
+                <input type="search" name="q" value="<%= request.getAttribute("searchQuery") == null ? "" : request.getAttribute("searchQuery") %>" placeholder="What are you looking for?" aria-label="Search products">
+            </form>
         </div>
         <p>${applicationScope.members}</p>
     </div>

@@ -32,8 +32,8 @@
             </div>
             <div class="images">
                 <img src="<%= request.getContextPath() %>/assets/images/tables/lumi-nesting-tables.jpg" alt="Lumi nesting tables" class="image">
-                <img src="<%= request.getContextPath() %>/assets/images/cabinets&amp;wardrobes/ester-sideboard.jpg" alt="Ester sideboard" class="image"> 
-                <img src="<%= request.getContextPath() %>/assets/images/cabinets&amp;wardrobes/lova-two-door-wardrobe.jpg" alt="Lova two-door wardrobe" class="image">
+                <img src="<%= request.getContextPath() %>/assets/images/cabinets&wardrobes/ester-sideboard.jpg" alt="Ester sideboard" class="image">
+                <img src="<%= request.getContextPath() %>/assets/images/cabinets&wardrobes/lova-two-door-wardrobe.jpg" alt="Lova two-door wardrobe" class="image">
                 <img src="<%= request.getContextPath() %>/assets/images/desks/isa-computer-desk.jpg" alt="Isa computer desk" class="image">
             </div>
         </article>
@@ -46,17 +46,21 @@
             </div>
             <div class="featured-images">
                 <div class="featured-card">
-                    <img src="<%= request.getContextPath() %>/assets/images/sofas&amp;sectionals/lova-two-seater-sofa.jpg" alt="Lova two-seater sofa in a bright living room" class="featured-card-image">
+                    <a href="./productdetails.jsp?id=sofas-lova-two-seater-sofa" class="featured-card-image-link" aria-label="View Lova Two-Seater Sofa details">
+                        <img src="<%= request.getContextPath() %>/assets/images/sofas&sectionals/lova-two-seater-sofa.jpg" alt="Lova two-seater sofa in a bright living room" class="featured-card-image">
+                    </a>
                     <div class="featured-card-details">
-                        <h3>Lova Two-Seater Sofa</h3>
-                        <a href="./products.jsp" class="featured-card-button">View Product <img src="<%= request.getContextPath() %>/assets/images/redirect.png" alt=""></a>
+                        <h3><a href="./productdetails.jsp?id=sofas-lova-two-seater-sofa">Lova Two-Seater Sofa</a></h3>
+                        <a href="./productdetails.jsp?id=sofas-lova-two-seater-sofa" class="featured-card-button">View Product <img src="<%= request.getContextPath() %>/assets/images/redirect.png" alt=""></a>
                     </div>
                 </div>
                 <div class="featured-card">
-                    <img src="<%= request.getContextPath() %>/assets/images/beds/alvar-bed-frame.jpg" alt="Alvar bed frame in a modern bedroom" class="featured-card-image">
+                    <a href="./productdetails.jsp?id=beds-alvar-bed-frame" class="featured-card-image-link" aria-label="View Alvar Bed Frame details">
+                        <img src="<%= request.getContextPath() %>/assets/images/beds/alvar-bed-frame.jpg" alt="Alvar bed frame in a modern bedroom" class="featured-card-image">
+                    </a>
                     <div class="featured-card-details">
-                        <h3>Alvar Bed Frame</h3>
-                        <a href="./products.jsp" class="featured-card-button">View Product <img src="<%= request.getContextPath() %>/assets/images/redirect.png" alt=""></a>
+                        <h3><a href="./productdetails.jsp?id=beds-alvar-bed-frame">Alvar Bed Frame</a></h3>
+                        <a href="./productdetails.jsp?id=beds-alvar-bed-frame" class="featured-card-button">View Product <img src="<%= request.getContextPath() %>/assets/images/redirect.png" alt=""></a>
                     </div>
                 </div>
             </div>
@@ -69,35 +73,35 @@
                 <p>Explore our furniture categories to find pieces that suit every room and routine. From beds and mattresses to seating, tables, desks, and storage, discover furniture made for comfortable everyday living.</p>
             </div>
             <div class="category-grid">
-                <a href="./products.jsp" class="category-card">
+                <a href="./products.jsp?q=Beds" class="category-card">
                     <img src="<%= request.getContextPath() %>/assets/images/beds/alvar-bed-frame.jpg" alt="Alvar bed frame in a modern bedroom">
                     <span>BEDS</span>
                 </a>
-                <a href="./products.jsp" class="category-card">
+                <a href="./products.jsp?q=Mattresses" class="category-card">
                     <img src="<%= request.getContextPath() %>/assets/images/mattresses/vika-foam-mattress.jpg" alt="Vika foam mattress">
                     <span>MATTRESSES</span>
                 </a>
-                <a href="./products.jsp" class="category-card">
-                    <img src="<%= request.getContextPath() %>/assets/images/sofas&amp;sectionals/finn-sectional-sofa.jpg" alt="Finn sectional sofa in a bright living room">
+                <a href="./products.jsp?q=Sofas%20%26%20Sectionals" class="category-card">
+                    <img src="<%= request.getContextPath() %>/assets/images/sofas&sectionals/finn-sectional-sofa.jpg" alt="Finn sectional sofa in a bright living room">
                     <span>SOFAS &amp; SECTIONALS</span>
                 </a>
-                <a href="./products.jsp" class="category-card">
+                <a href="./products.jsp?q=Chairs" class="category-card">
                     <img src="<%= request.getContextPath() %>/assets/images/chairs/tage-dining-chair.jpg" alt="Tage dining chairs around a table">
                     <span>CHAIRS</span>
                 </a>
-                <a href="./products.jsp" class="category-card">
+                <a href="./products.jsp?q=Tables" class="category-card">
                     <img src="<%= request.getContextPath() %>/assets/images/tables/alva-dining-table.jpg" alt="Alva dining table">
                     <span>TABLES</span>
                 </a>
-                <a href="./products.jsp" class="category-card">
+                <a href="./products.jsp?q=Desks" class="category-card">
                     <img src="<%= request.getContextPath() %>/assets/images/desks/nord-standing-desk.jpg" alt="Nord standing desk in a workspace">
                     <span>DESKS</span>
                 </a>
-                <a href="./products.jsp" class="category-card">
-                    <img src="<%= request.getContextPath() %>/assets/images/cabinets&amp;wardrobes/lova-two-door-wardrobe.jpg" alt="Lova two-door wardrobe">
+                <a href="./products.jsp?q=Cabinets%20%26%20Wardrobes" class="category-card">
+                    <img src="<%= request.getContextPath() %>/assets/images/cabinets&wardrobes/lova-two-door-wardrobe.jpg" alt="Lova two-door wardrobe">
                     <span>CABINETS &amp; WARDROBES</span>
                 </a>
-                <a href="./products.jsp" class="category-card">
+                <a href="./products.jsp?q=Shelves%20%26%20Bookcases" class="category-card">
                     <img src="<%= request.getContextPath() %>/assets/images/shelves/alva-wall-shelf.jpg" alt="Alva wall shelf">
                     <span>SHELVES &amp; BOOKCASES</span>
                 </a>

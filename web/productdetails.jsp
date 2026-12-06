@@ -73,6 +73,8 @@
                         <form class="add-to-cart-form" action="<%= request.getContextPath() %>/cart.jsp" method="post">
                             <input type="hidden" name="action" value="add">
                             <input type="hidden" name="id" value="<%= escapeHtml(selectedProduct.getId()) %>">
+                            <label class="quantity-label" for="product-quantity">Quantity</label>
+                            <input class="quantity-input" id="product-quantity" type="number" name="quantity" min="1" value="1" required>
                             <button class="add-to-cart-button" type="submit">Add to Cart</button>
                         </form>
                     </div>
