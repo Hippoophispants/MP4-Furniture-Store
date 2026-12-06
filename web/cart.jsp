@@ -135,7 +135,7 @@
         <link rel="stylesheet" href="./styles/footer.css">
         <title>Your Cart | Furniture Store</title>
     </head>
-    <body>
+    <body class="cart-screen">
         <jsp:include page="header.jsp" />
         <main class="cart-page">
             <h1>Your Cart</h1>
