@@ -23,11 +23,16 @@
     </head>
     <body>
         <jsp:include page="header.jsp" />
+        <jsp:include page="/visitor-counter" />
+        <div class="visitor-counter" aria-label="Website visits">
+            <span>WEBSITE VISITS:</span>
+            <span class="visitor-count">${applicationScope.visitorCount}</span>
+        </div>
 
         <main class="status-wrapper">
             <section class="status-card">
                 <h1>SIGN IN</h1>
-                <p>Sign in with your user account to complete purchases and checkout.</p>
+                <p>Sign in with your customer account to complete checkout and save your cart items and delivery details across sessions.</p>
 
                 <% if (loginNotice != null && !loginNotice.trim().isEmpty()) { %>
                     <div class="auth-notice"><%= loginNotice %></div>

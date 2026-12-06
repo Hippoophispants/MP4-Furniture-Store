@@ -4,8 +4,8 @@
         <listener-class>controllers.AppContextListener</listener-class>
     </listener>
     <servlet>
-        <servlet-name>VisitorCounter</servlet-name>
-        <servlet-class>controllers.VisitorCounter</servlet-class>
+        <servlet-name>VisitorCounterServlet</servlet-name>
+        <servlet-class>controllers.VisitorCounterServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>LoginServlet</servlet-name>
@@ -43,8 +43,24 @@
         <servlet-name>ErrorTestServlet</servlet-name>
         <servlet-class>controllers.ErrorTestServlet</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>ProductsServlet</servlet-name>
+        <servlet-class>controllers.ProductsServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ProductDetailsServlet</servlet-name>
+        <servlet-class>controllers.ProductDetailsServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>CartControllerServlet</servlet-name>
+        <servlet-class>controllers.CartControllerServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>CheckoutServlet</servlet-name>
+        <servlet-class>controllers.CheckoutServlet</servlet-class>
+    </servlet>
     <servlet-mapping>
-        <servlet-name>VisitorCounter</servlet-name>
+        <servlet-name>VisitorCounterServlet</servlet-name>
         <url-pattern>/visitor-counter</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
@@ -58,6 +74,22 @@
     <servlet-mapping>
         <servlet-name>ErrorTestServlet</servlet-name>
         <url-pattern>/test-error</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProductsServlet</servlet-name>
+        <url-pattern>/products</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProductDetailsServlet</servlet-name>
+        <url-pattern>/product-details</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CartControllerServlet</servlet-name>
+        <url-pattern>/cart</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CheckoutServlet</servlet-name>
+        <url-pattern>/checkout</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

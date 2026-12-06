@@ -1,3 +1,29 @@
+.visitor-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px auto 0;
+    color: #5c5040;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.visitor-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 42px;
+    border: 1px solid #b89b66;
+    border-radius: 999px;
+    background: #1b1814;
+    color: #e2cb9d;
+    font-size: 15px;
+}
+
 body {
     display: flex;
     flex-direction: column;
@@ -19,22 +45,26 @@ body > footer {
 .status-card {
     width: min(100%, 540px);
     padding: 36px 28px;
+    border: 1px solid #dfd5c2;
     border-radius: 20px;
-    background: #e3e1e1;
-    color: #111;
+    background: linear-gradient(135deg, #ece4d6 0%, #e5dccb 100%);
+    box-shadow: 0 12px 30px rgba(28, 24, 20, 0.08);
+    color: #1c1814;
     text-align: center;
     font-family: Georgia, serif;
 }
 
 .status-card h1 {
     margin: 0 0 16px;
+    color: #1c1814;
     font-size: clamp(1.5rem, 2.5vw, 1.9rem);
     font-weight: 400;
+    letter-spacing: 0.06em;
 }
 
 .status-card p {
     margin: 0 0 24px;
-    color: #333;
+    color: #4f4538;
     font-family: Arial, sans-serif;
     font-size: 0.95rem;
     line-height: 1.5;
@@ -52,19 +82,32 @@ body > footer {
     align-items: center;
     justify-content: center;
     min-width: 150px;
-    padding: 10px 20px;
-    border: 0;
+    padding: 11px 20px;
+    border: 1px solid #c5b69c;
     border-radius: 999px;
-    background: #fff;
-    color: #333;
-    font: 12px Arial, sans-serif;
+    background: #faf7f0;
+    color: #26201a;
+    font: 12px Georgia, serif;
+    letter-spacing: 0.04em;
     text-decoration: none;
     cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.status-btn:hover {
+    background: #fffdf8;
+    border-color: #a68957;
 }
 
 .status-btn.primary {
-    background: #333;
-    color: #fff;
+    border: 1px solid #b89b66;
+    background: #1b1814;
+    color: #f0e6d2;
+}
+
+.status-btn.primary:hover {
+    background: #2b241c;
+    border-color: #d8bd8a;
 }
 
 .auth-form {
@@ -83,32 +126,51 @@ body > footer {
 }
 
 .auth-field label {
-    color: #333;
+    color: #2c261f;
     font-size: 13px;
+    font-weight: 700;
 }
 
 .auth-field input {
     width: 100%;
     padding: 10px 14px;
-    border: 1px solid #ccc;
+    border: 1px solid #cfc2ac;
     border-radius: 999px;
-    background: #fff;
+    background: #faf7f0;
+    color: #1c1814;
     font-size: 14px;
     outline: none;
     box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.auth-field input:focus {
+    border-color: #a78750;
 }
 
 .auth-notice {
     margin: 0 0 18px;
     padding: 10px 14px;
+    border: 1px solid #cbb383;
     border-radius: 12px;
-    background: #fff;
-    color: #333;
+    background: #faf5ea;
+    color: #3d3221;
     font-family: Arial, sans-serif;
     font-size: 13px;
 }
 
 @media (max-width: 520px) {
+    .visitor-counter {
+        gap: 6px;
+        font-size: 14px;
+    }
+
+    .visitor-count {
+        width: 72px;
+        height: 38px;
+        font-size: 14px;
+    }
+
     .status-card {
         padding: 28px 18px;
     }

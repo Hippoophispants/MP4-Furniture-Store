@@ -98,18 +98,38 @@ public class LoginServlet extends HttpServlet {
 
         HttpSession oldSession = request.getSession(false);
         String target = null;
-        Object preservedCart = null;
+        CartServlet guestCart = null;
+        Boolean visitCounted = null;
         if (oldSession != null) {
             target = sanitizeRedirect((String) oldSession.getAttribute("redirectAfterLogin"));
-            preservedCart = oldSession.getAttribute("cart");
+            Object oldCart = oldSession.getAttribute("shoppingCart");
+            if (oldCart instanceof CartServlet) {
+                guestCart = (CartServlet) oldCart;
+            }
+            visitCounted = (Boolean) oldSession.getAttribute(VisitorCounterServlet.SESSION_COUNTED_ATTR);
             oldSession.invalidate();
         }
 
         HttpSession session = request.getSession(true);
         session.setAttribute("user", username);
         session.setAttribute("role", ROLE_CUSTOMER);
-        if (preservedCart != null) {
-            session.setAttribute("cart", preservedCart);
+
+        // Load this account's saved cart and merge any items added before signing in
+        CartServlet accountCart = AccountStore.loadCart(getServletContext(), username);
+        if (guestCart != null && !guestCart.getQuantities().isEmpty()) {
+            for (Map.Entry<String, Integer> entry : guestCart.getQuantities().entrySet()) {
+                accountCart.addProduct(entry.getKey(), entry.getValue());
+            }
+            AccountStore.saveCart(getServletContext(), username, accountCart);
+        }
+        session.setAttribute("shoppingCart", accountCart);
+
+        // Load this account's saved checkout personal details
+        Map<String, String> savedDetails = AccountStore.loadBuyerDetails(getServletContext(), username);
+        session.setAttribute("buyerDetails", savedDetails);
+
+        if (Boolean.TRUE.equals(visitCounted)) {
+            session.setAttribute(VisitorCounterServlet.SESSION_COUNTED_ATTR, Boolean.TRUE);
         }
 
         if (target != null) {

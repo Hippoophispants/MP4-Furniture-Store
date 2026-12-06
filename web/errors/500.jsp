@@ -44,7 +44,7 @@
                 <% } %>
                 <div class="status-actions">
                     <a href="${pageContext.request.contextPath}/index.jsp" class="status-btn primary">Back to Home</a>
-                    <a href="${pageContext.request.contextPath}/products.jsp" class="status-btn">Go to Products</a>
+                    <a href="${pageContext.request.contextPath}/products" class="status-btn">Go to Products</a>
                 </div>
             </section>
         </main>

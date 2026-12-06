@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public final class ShoppingCart implements Serializable {
+public final class CartServlet implements Serializable {
 
     private static final long serialVersionUID = 1L;
     private final Map<String, Integer> quantities = new LinkedHashMap<String, Integer>();

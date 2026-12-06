@@ -14,6 +14,8 @@ public class AppContextListener implements ServletContextListener {
 
         ctx.setAttribute("appDate", now);
         ctx.setAttribute("mpId", "MP4");
+        ctx.setAttribute(VisitorCounterServlet.VISITOR_COUNT_ATTR, 0);
+        AccountStore.init(ctx);
 
         String members = "ABAD, Emmanuel James / ABELLA, Chris Mackenzie / COSTALES, Joven Augustus";
         ctx.setAttribute("members", members);

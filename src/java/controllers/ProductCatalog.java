@@ -18,10 +18,10 @@ public final class ProductCatalog {
     private ProductCatalog() {
     }
 
-    public static List<Product> load(ServletContext context) throws IOException {
+    public static List<ProductsServlet.Product> load(ServletContext context) throws IOException {
         InputStream input = context.getResourceAsStream(CATALOG_RESOURCE);
 
-        List<Product> products = new ArrayList<Product>();
+        List<ProductsServlet.Product> products = new ArrayList<ProductsServlet.Product>();
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(input, StandardCharsets.UTF_8))) {
             String header = reader.readLine();
@@ -49,7 +49,7 @@ public final class ProductCatalog {
                     long priceCents = new BigDecimal(fields.get(5))
                             .movePointRight(2)
                             .longValueExact();
-                    products.add(new Product(id, name, category, imagePath, description, priceCents));
+                    products.add(new ProductsServlet.Product(id, name, category, imagePath, description, priceCents));
                 } catch (IllegalArgumentException ex) {
                     throw new IOException("Invalid product catalog data on line " + lineNumber + ".", ex);
                 }

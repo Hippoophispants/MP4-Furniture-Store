@@ -1,6 +1,7 @@
 package controllers;
 
 import java.io.IOException;
+import java.util.Map;
 import javax.servlet.ServletConfig;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -35,10 +36,22 @@ public class LogoutServlet extends HttpServlet {
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         HttpSession session = request.getSession(false);
         if (session != null) {
+            if (LoginServlet.isLoggedIn(session)) {
+                String username = String.valueOf(session.getAttribute("user"));
+                Object cartObj = session.getAttribute("shoppingCart");
+                if (cartObj instanceof CartServlet) {
+                    AccountStore.saveCart(getServletContext(), username, (CartServlet) cartObj);
+                }
+                Object detailsObj = session.getAttribute("buyerDetails");
+                if (detailsObj instanceof Map) {
+                    AccountStore.saveBuyerDetails(getServletContext(), username, (Map<String, String>) detailsObj);
+                }
+            }
             session.invalidate();
         }
 

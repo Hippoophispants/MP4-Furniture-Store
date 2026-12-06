@@ -13,9 +13,9 @@
         <div class="navigation">
             <div class="pages">
                 <a href="index.jsp" class="nav-link">HOME</a>
-                <a href="products.jsp" class="nav-link">PRODUCTS</a>
+                <a href="products" class="nav-link">PRODUCTS</a>
             </div>
-            <form class="search" action="<%= request.getContextPath() %>/products.jsp" method="get" role="search">
+            <form class="search" action="<%= request.getContextPath() %>/products" method="get" role="search">
                 <button class="search-submit" type="submit" aria-label="Search products">
                     <img src="<%= request.getContextPath() %>/assets/images/search.png" alt="" class="search-icon">
                 </button>
@@ -26,7 +26,7 @@
     </div>
     <div class="profile">
         <div class="profile-bar">
-            <a href="cart.jsp"><img src="<%= request.getContextPath() %>/assets/images/cart.png" alt="Cart" class="profile-image"></a>
+            <a href="cart"><img src="<%= request.getContextPath() %>/assets/images/cart.png" alt="Cart" class="profile-image"></a>
             <div class="signin-group">
                 <div class="signin">
                     <img src="<%= request.getContextPath() %>/assets/images/profile.png" alt="Profile" class="profile-image">
