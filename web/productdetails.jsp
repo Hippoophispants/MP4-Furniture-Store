@@ -1,5 +1,5 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="java.io.IOException,java.util.List,java.util.Locale,controllers.ProductCatalog,models.Product"%>
+<%@page import="java.io.IOException,java.util.List,java.util.Locale,controllers.ProductCatalog,controllers.Product"%>
 <%@page import="javax.servlet.ServletException,javax.servlet.http.HttpServletResponse"%>
 <%!
     private String escapeHtml(String value) {
@@ -68,7 +68,14 @@
                     <span class="product-detail-category"><%= escapeHtml(selectedProduct.getCategory()) %></span>
                     <h1><%= escapeHtml(selectedProduct.getName()) %></h1>
                     <p class="product-detail-description"><%= escapeHtml(selectedProduct.getDescription()) %></p>
-                    <p class="product-detail-price"><%= formatPrice(selectedProduct.getPriceCents()) %></p>
+                    <div class="product-detail-purchase">
+                        <p class="product-detail-price"><%= formatPrice(selectedProduct.getPriceCents()) %></p>
+                        <form class="add-to-cart-form" action="<%= request.getContextPath() %>/cart.jsp" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="id" value="<%= escapeHtml(selectedProduct.getId()) %>">
+                            <button class="add-to-cart-button" type="submit">Add to Cart</button>
+                        </form>
+                    </div>
                 </div>
             </article>
         </main>

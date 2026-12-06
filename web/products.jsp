@@ -1,5 +1,5 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="java.io.IOException,java.util.List,java.util.Locale,controllers.ProductCatalog,models.Product"%>
+<%@page import="java.io.IOException,java.util.List,java.util.Locale,controllers.ProductCatalog,controllers.Product"%>
 <%@page import="javax.servlet.ServletException"%>
 <%!
     private String escapeHtml(String value) {

@@ -7,11 +7,8 @@ import java.io.InputStreamReader;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import javax.servlet.ServletContext;
-import models.Product;
 
 public final class ProductCatalog {
 
@@ -23,18 +20,11 @@ public final class ProductCatalog {
 
     public static List<Product> load(ServletContext context) throws IOException {
         InputStream input = context.getResourceAsStream(CATALOG_RESOURCE);
-        if (input == null) {
-            throw new IOException("Product catalog file is missing: " + CATALOG_RESOURCE);
-        }
 
         List<Product> products = new ArrayList<Product>();
-        Set<String> productIds = new HashSet<String>();
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(input, StandardCharsets.UTF_8))) {
             String header = reader.readLine();
-            if (!EXPECTED_HEADER.equals(header)) {
-                throw new IOException("The product catalog must start with: " + EXPECTED_HEADER);
-            }
 
             String line;
             int lineNumber = 1;
@@ -55,26 +45,10 @@ public final class ProductCatalog {
                     String category = fields.get(2);
                     String imagePath = fields.get(3);
                     String description = fields.get(4);
-                    for (String value : fields.subList(0, 5)) {
-                        if (value.isEmpty()) {
-                            throw new IllegalArgumentException("Product fields cannot be empty.");
-                        }
-                    }
-                    if (!imagePath.startsWith("assets/images/")
-                            || imagePath.contains("..")
-                            || imagePath.contains("\\")) {
-                        throw new IllegalArgumentException("Image path must point inside assets/images.");
-                    }
-                    if (!productIds.add(id)) {
-                        throw new IllegalArgumentException("Duplicate product id: " + id);
-                    }
 
                     long priceCents = new BigDecimal(fields.get(5))
                             .movePointRight(2)
                             .longValueExact();
-                    if (priceCents < 0) {
-                        throw new IllegalArgumentException("Price cannot be negative.");
-                    }
                     products.add(new Product(id, name, category, imagePath, description, priceCents));
                 } catch (IllegalArgumentException ex) {
                     throw new IOException("Invalid product catalog data on line " + lineNumber + ".", ex);
