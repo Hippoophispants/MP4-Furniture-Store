@@ -1,0 +1,49 @@
+id,name,category,image,description,price
+beds-alvar-bed-frame,Alvar Bed Frame,Beds,assets/images/beds/alvar-bed-frame.jpg,"Double upholstered bed frame in light grey fabric with wooden legs.",15900.00
+beds-kiva-bed-frame,Kiva Bed Frame,Beds,assets/images/beds/kiva-bed-frame.jpg,"Queen size bed frame with dark oak finish and storage drawers underneath.",21900.00
+beds-lind-bed-frame,Lind Bed Frame,Beds,assets/images/beds/lind-bed-frame.jpg,"Toddler bed frame in white painted birch with low guard rails on both sides.",6500.00
+beds-maren-bed-frame,Maren Bed Frame,Beds,assets/images/beds/maren-bed-frame.jpg,"King size bed frame in walnut veneer with padded headboard and side rails.",24900.00
+beds-nesta-bed-frame,Nesta Bed Frame,Beds,assets/images/beds/nesta-bed-frame.jpg,"Single wooden bed frame in white pine with slatted base and curved headboard.",8990.00
+beds-solen-bed-frame,Solen Bed Frame,Beds,assets/images/beds/solen-bed-frame.jpg,"Metal platform bed frame in matte black with steel slats and headboard.",12500.00
+mattresses-bo-futon-mattress,Bo Futon Mattress,Mattresses,assets/images/mattresses/bo-futon-mattress.jpg,"Tri-fold futon mattress in navy cotton twill for floor or frame use.",7490.00
+mattresses-ella-crib-mattress,Ella Crib Mattress,Mattresses,assets/images/mattresses/ella-crib-mattress.jpg,"Baby crib mattress in white waterproof vinyl with firm foam core.",3290.00
+mattresses-nils-latex-mattress,Nils Latex Mattress,Mattresses,assets/images/mattresses/nils-latex-mattress.jpg,"Full latex mattress with organic cotton cover and firm density core.",15900.00
+mattresses-runa-spring-mattress,Runa Spring Mattress,Mattresses,assets/images/mattresses/runa-spring-mattress.jpg,"Double bonnell spring mattress with quilted grey cover and medium firm support.",12400.00
+mattresses-tova-memory-foam-mattress,Tova Memory Foam Mattress,Mattresses,assets/images/mattresses/tova-memory-foam-mattress.jpg,"Queen memory foam mattress 20 cm thick with breathable knitted cover.",18900.00
+mattresses-vika-foam-mattress,Vika Foam Mattress,Mattresses,assets/images/mattresses/vika-foam-mattress.jpg,"Single foam mattress 15 cm thick with removable washable white cover.",5990.00
+sofas-aya-loveseat,Aya Loveseat,Sofas & Sectionals,assets/images/sofas&sectionals/aya-loveseat.jpg,"Compact loveseat in mustard yellow fabric with rounded armrests and wooden feet.",10900.00
+sofas-ester-three-seater-sofa,Ester Three-Seater Sofa,Sofas & Sectionals,assets/images/sofas&sectionals/ester-three-seater-sofa.jpg,"Three-seater sofa in dark green velvet with removable back cushions.",27500.00
+sofas-finn-sectional-sofa,Finn Sectional Sofa,Sofas & Sectionals,assets/images/sofas&sectionals/finn-sectional-sofa.jpg,"L-shaped sectional sofa in beige linen fabric with right side chaise.",34900.00
+sofas-lova-two-seater-sofa,Lova Two-Seater Sofa,Sofas & Sectionals,assets/images/sofas&sectionals/lova-two-seater-sofa.jpg,"Two-seater sofa in light grey woven fabric with tapered wooden legs.",18900.00
+sofas-milo-sofa-bed,Milo Sofa Bed,Sofas & Sectionals,assets/images/sofas&sectionals/milo-sofa-bed.jpg,"Convertible sofa bed in charcoal fabric with fold-flat sleeping position.",15900.00
+sofas-orm-leather-sofa,Orm Leather Sofa,Sofas & Sectionals,assets/images/sofas&sectionals/orm-leather-sofa.jpg,"Three-seater sofa in brown top-grain leather with stitched seat cushions.",32900.00
+chairs-elin-rocking-chair,Elin Rocking Chair,Chairs,assets/images/chairs/elin-rocking-chair.jpg,"Rocking chair in white painted wood with curved runners and slatted back.",5990.00
+chairs-nova-office-chair,Nova Office Chair,Chairs,assets/images/chairs/nova-office-chair.jpg,"Office chair in black mesh with adjustable height and five-wheel base.",6490.00
+chairs-pia-armchair,Pia Armchair,Chairs,assets/images/chairs/pia-armchair.jpg,"Armchair in light beige boucle fabric with black metal legs.",4890.00
+chairs-sten-folding-chair,Sten Folding Chair,Chairs,assets/images/chairs/sten-folding-chair.jpg,"Folding chair in white plastic with steel frame for indoor or outdoor use.",890.00
+chairs-tage-dining-chair,Tage Dining Chair,Chairs,assets/images/chairs/tage-dining-chair.jpg,"Dining chair in natural oak with curved backrest and woven seat.",2490.00
+chairs-viggo-bar-stool,Viggo Bar Stool,Chairs,assets/images/chairs/viggo-bar-stool.jpg,"Bar stool in black metal with round wooden seat and footrest.",3290.00
+tables-alva-dining-table,Alva Dining Table,Tables,assets/images/tables/alva-dining-table.jpg,"Dining table in dark walnut finish seating four with sturdy square legs.",12900.00
+tables-brix-coffee-table,Brix Coffee Table,Tables,assets/images/tables/brix-coffee-table.jpg,"Rectangular coffee table in white oak veneer with lower storage shelf.",3990.00
+tables-eyvind-console-table,Eyvind Console Table,Tables,assets/images/tables/eyvind-console-table.jpg,"Narrow console table in grey wood with two drawers and metal handles.",7490.00
+tables-kian-extendable-table,Kian Extendable Table,Tables,assets/images/tables/kian-extendable-table.jpg,"Extendable dining table in white laminate seating six to eight people.",15900.00
+tables-lumi-nesting-tables,Lumi Nesting Tables,Tables,assets/images/tables/lumi-nesting-tables.jpg,"Set of two nesting tables in light bamboo with rounded edges.",2690.00
+tables-nova-side-table,Nova Side Table,Tables,assets/images/tables/nova-side-table.jpg,"Round side table in black steel with three legs and matte finish.",1890.00
+desks-alrik-writing-desk,Alrik Writing Desk,Desks,assets/images/desks/alrik-writing-desk.jpg,"Writing desk in white painted wood with one drawer and cable outlet.",5490.00
+desks-isa-computer-desk,Isa Computer Desk,Desks,assets/images/desks/isa-computer-desk.jpg,"Computer desk in black wood with keyboard tray and lower shelf.",3890.00
+desks-milo-kids-desk,Milo Kids Desk,Desks,assets/images/desks/milo-kids-desk.jpg,"Children desk in light blue with rounded corners and adjustable height legs.",3290.00
+desks-nord-standing-desk,Nord Standing Desk,Desks,assets/images/desks/nord-standing-desk.jpg,"Height-adjustable standing desk with black steel frame and oak top.",17900.00
+desks-sven-corner-desk,Sven Corner Desk,Desks,assets/images/desks/sven-corner-desk.jpg,"Corner desk in dark grey laminate with open storage shelves beneath.",12900.00
+desks-tage-secretary-desk,Tage Secretary Desk,Desks,assets/images/desks/tage-secretary-desk.jpg,"Secretary desk in natural pine with fold-down front and small drawers.",8900.00
+cabinets-ester-sideboard,Ester Sideboard,Cabinets & Wardrobes,assets/images/cabinets&wardrobes/ester-sideboard.jpg,"Sideboard in walnut veneer with four doors and adjustable interior shelves.",19900.00
+cabinets-finn-sliding-wardrobe,Finn Sliding Wardrobe,Cabinets & Wardrobes,assets/images/cabinets&wardrobes/finn-sliding-wardrobe.jpg,"Sliding-door wardrobe in light oak finish with mirror panel and side shelves.",15900.00
+cabinets-lova-two-door-wardrobe,Lova Two-Door Wardrobe,Cabinets & Wardrobes,assets/images/cabinets&wardrobes/lova-two-door-wardrobe.jpg,"Two-door wardrobe in white particleboard with hanging rail and two shelves.",12900.00
+cabinets-milo-bedside-cabinet,Milo Bedside Cabinet,Cabinets & Wardrobes,assets/images/cabinets&wardrobes/milo-bedside-cabinet.jpg,"Bedside cabinet in white with one drawer and open lower compartment.",2590.00
+cabinets-pia-shoe-cabinet,Pia Shoe Cabinet,Cabinets & Wardrobes,assets/images/cabinets&wardrobes/pia-shoe-cabinet.jpg,"Shoe cabinet in white with two flip drawers holding twelve pairs.",2990.00
+cabinets-sten-filing-cabinet,Sten Filing Cabinet,Cabinets & Wardrobes,assets/images/cabinets&wardrobes/sten-filing-cabinet.jpg,"Three-drawer filing cabinet in grey steel with lock and label holders.",5490.00
+shelves-alva-wall-shelf,Alva Wall Shelf,Shelves & Bookcases,assets/images/shelves/alva-wall-shelf.jpg,"Set of two wall shelves in natural oak with hidden metal brackets.",1290.00
+shelves-brix-bookcase,Brix Bookcase,Shelves & Bookcases,assets/images/shelves/brix-bookcase.jpg,"Five-tier bookcase in white particleboard with open back and fixed shelves.",3990.00
+shelves-eyvind-low-bookcase,Eyvind Low Bookcase,Shelves & Bookcases,assets/images/shelves/eyvind-low-bookcase.jpg,"Low bookcase in grey wood with three wide shelves and solid base.",5490.00
+shelves-kian-ladder-shelf,Kian Ladder Shelf,Shelves & Bookcases,assets/images/shelves/kian-ladder-shelf.jpg,"Ladder shelf in black metal with four oak tiers and wall fixing.",3490.00
+shelves-lumi-corner-shelf,Lumi Corner Shelf,Shelves & Bookcases,assets/images/shelves/lumi-corner-shelf.jpg,"Corner shelf unit in white wood with four triangular tiers.",1890.00
+shelves-nova-cube-shelf,Nova Cube Shelf,Shelves & Bookcases,assets/images/shelves/nova-cube-shelf.jpg,"Cube storage shelf with nine compartments in white for organizing books.",2590.00

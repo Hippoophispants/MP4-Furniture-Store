@@ -7,9 +7,17 @@
     <listener>
         <listener-class>controllers.AppContextListener</listener-class>
     </listener>
+    <servlet>
+        <servlet-name>Catalog</servlet-name>
+        <servlet-class>controllers.Catalog</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>VisitorCounter</servlet-name>
         <url-pattern>/visitor-counter</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>Catalog</servlet-name>
+        <url-pattern>/Catalog</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>
