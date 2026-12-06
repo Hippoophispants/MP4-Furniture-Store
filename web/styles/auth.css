@@ -1,0 +1,119 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body > footer {
+    margin-top: auto;
+}
+
+.status-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 24px 16px;
+}
+
+.status-card {
+    width: min(100%, 540px);
+    padding: 36px 28px;
+    border-radius: 20px;
+    background: #e3e1e1;
+    color: #111;
+    text-align: center;
+    font-family: Georgia, serif;
+}
+
+.status-card h1 {
+    margin: 0 0 16px;
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    font-weight: 400;
+}
+
+.status-card p {
+    margin: 0 0 24px;
+    color: #333;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.status-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #333;
+    font: 12px Arial, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.status-btn.primary {
+    background: #333;
+    color: #fff;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
+    text-align: left;
+    font-family: Arial, sans-serif;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.auth-field label {
+    color: #333;
+    font-size: 13px;
+}
+
+.auth-field input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.auth-notice {
+    margin: 0 0 18px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #fff;
+    color: #333;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+@media (max-width: 520px) {
+    .status-card {
+        padding: 28px 18px;
+    }
+
+    .status-btn {
+        width: 100%;
+    }
+}

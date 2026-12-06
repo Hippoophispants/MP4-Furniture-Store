@@ -32,8 +32,8 @@
             </div>
             <div class="images">
                 <img src="<%= request.getContextPath() %>/assets/images/tables/lumi-nesting-tables.jpg" alt="Lumi nesting tables" class="image">
-                <img src="<%= request.getContextPath() %>/assets/images/cabinets&wardrobes/ester-sideboard.jpg" alt="Ester sideboard" class="image">
-                <img src="<%= request.getContextPath() %>/assets/images/cabinets&wardrobes/lova-two-door-wardrobe.jpg" alt="Lova two-door wardrobe" class="image">
+                <img src="<%= request.getContextPath() %>/assets/images/cabinets&amp;wardrobes/ester-sideboard.jpg" alt="Ester sideboard" class="image"> 
+                <img src="<%= request.getContextPath() %>/assets/images/cabinets&amp;wardrobes/lova-two-door-wardrobe.jpg" alt="Lova two-door wardrobe" class="image">
                 <img src="<%= request.getContextPath() %>/assets/images/desks/isa-computer-desk.jpg" alt="Isa computer desk" class="image">
             </div>
         </article>
@@ -46,7 +46,7 @@
             </div>
             <div class="featured-images">
                 <div class="featured-card">
-                    <img src="<%= request.getContextPath() %>/assets/images/sofas&sectionals/lova-two-seater-sofa.jpg" alt="Lova two-seater sofa in a bright living room" class="featured-card-image">
+                    <img src="<%= request.getContextPath() %>/assets/images/sofas&amp;sectionals/lova-two-seater-sofa.jpg" alt="Lova two-seater sofa in a bright living room" class="featured-card-image">
                     <div class="featured-card-details">
                         <h3>Lova Two-Seater Sofa</h3>
                         <a href="./products.jsp" class="featured-card-button">View Product <img src="<%= request.getContextPath() %>/assets/images/redirect.png" alt=""></a>
@@ -78,7 +78,7 @@
                     <span>MATTRESSES</span>
                 </a>
                 <a href="./products.jsp" class="category-card">
-                    <img src="<%= request.getContextPath() %>/assets/images/sofas&sectionals/finn-sectional-sofa.jpg" alt="Finn sectional sofa in a bright living room">
+                    <img src="<%= request.getContextPath() %>/assets/images/sofas&amp;sectionals/finn-sectional-sofa.jpg" alt="Finn sectional sofa in a bright living room">
                     <span>SOFAS &amp; SECTIONALS</span>
                 </a>
                 <a href="./products.jsp" class="category-card">
@@ -94,7 +94,7 @@
                     <span>DESKS</span>
                 </a>
                 <a href="./products.jsp" class="category-card">
-                    <img src="<%= request.getContextPath() %>/assets/images/cabinets&wardrobes/lova-two-door-wardrobe.jpg" alt="Lova two-door wardrobe">
+                    <img src="<%= request.getContextPath() %>/assets/images/cabinets&amp;wardrobes/lova-two-door-wardrobe.jpg" alt="Lova two-door wardrobe">
                     <span>CABINETS &amp; WARDROBES</span>
                 </a>
                 <a href="./products.jsp" class="category-card">

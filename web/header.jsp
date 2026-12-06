@@ -4,6 +4,10 @@
     Author     : Nitro V15
 --%>
 
+<%@page import="controllers.LoginServlet"%>
+<%
+    LoginServlet.preventBackCache(response);
+%>
 <header class="header">
     <div class="left bar">
         <div class="navigation">
@@ -24,7 +28,11 @@
             <div class="signin-group">
                 <div class="signin">
                     <img src="<%= request.getContextPath() %>/assets/images/profile.png" alt="Profile" class="profile-image">
-                    <a href="signin.jsp">SIGN IN</a>
+                    <% if (LoginServlet.isLoggedIn(session)) { %>
+                        <a href="signout.jsp"><%= String.valueOf(session.getAttribute("user")) %> (SIGN OUT)</a>
+                    <% } else { %>
+                        <a href="signin.jsp">SIGN IN</a>
+                    <% } %>
                 </div>
                 <p>${applicationScope.course}</p>
             </div>
