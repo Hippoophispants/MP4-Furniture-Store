@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app version="2.5" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd">
+    <listener>
+        <listener-class>controllers.AppContextListener</listener-class>
+    </listener>
     <servlet>
         <servlet-name>VisitorCounter</servlet-name>
         <servlet-class>controllers.VisitorCounter</servlet-class>
@@ -36,9 +39,10 @@
             <param-value>index.jsp</param-value>
         </init-param>
     </servlet>
-    <listener>
-        <listener-class>controllers.AppContextListener</listener-class>
-    </listener>
+    <servlet>
+        <servlet-name>ErrorTestServlet</servlet-name>
+        <servlet-class>controllers.ErrorTestServlet</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>VisitorCounter</servlet-name>
         <url-pattern>/visitor-counter</url-pattern>
@@ -51,6 +55,10 @@
         <servlet-name>LogoutServlet</servlet-name>
         <url-pattern>/logout</url-pattern>
     </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ErrorTestServlet</servlet-name>
+        <url-pattern>/test-error</url-pattern>
+    </servlet-mapping>
     <session-config>
         <session-timeout>
             30
@@ -60,4 +68,20 @@
         <welcome-file>signin.jsp</welcome-file>
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
+    <error-page>
+        <error-code>400</error-code>
+        <location>/errors/400.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>403</error-code>
+        <location>/errors/403.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/errors/404.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/errors/500.jsp</location>
+    </error-page>
 </web-app>
