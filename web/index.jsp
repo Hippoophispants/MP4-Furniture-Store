@@ -5,6 +5,10 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="controllers.LoginServlet"%>
+<%
+    LoginServlet.preventBackCache(response);
+%>
 <!DOCTYPE html>
 <html>
     <head>
