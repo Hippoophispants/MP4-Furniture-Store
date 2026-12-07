@@ -11,9 +11,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-/**
- * Tracks unique visitors across landing pages using a HashSet in ServletContext.
- */
+// Tracks unique visitors across landing pages using a HashSet in ServletContext.
 public class VisitorCounterServlet extends HttpServlet {
 
     public static final String VISITOR_COUNT_ATTR = "visitorCount";

@@ -1,4 +1,4 @@
-/* Auth & Status Pages (signin, signout, error, and errors pages */
+/* signin, signout, error, and errors pages */
 .visitor-counter {
     margin-bottom: 0;
 }
@@ -126,7 +126,7 @@
     font: 13px Arial, sans-serif;
 }
 
-/* --- Responsive --- */
+/* Responsive */
 @media (max-width: 520px) {
     .status-card {
         padding: 28px 18px;

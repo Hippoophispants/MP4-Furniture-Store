@@ -132,10 +132,8 @@ public class LoginServlet extends HttpServlet {
             response.sendRedirect(buildAppPath(request, homePage));
         }
     }
-
-    /**
-     * Returns the current session role, defaulting to "guest" when not logged in.
-     */
+    
+     // Returns the current session role, defaulting to "guest" when not logged in.
     public static String getUserRole(HttpSession session) {
         if (session == null) {
             return ROLE_GUEST;
@@ -147,19 +145,14 @@ public class LoginServlet extends HttpServlet {
         return role.toString();
     }
 
-    /**
-     * Returns true only if the session belongs to a signed-in user (not guest).
-     */
+    // Returns true only if the session belongs to a signed-in user (not guest).
     public static boolean isLoggedIn(HttpSession session) {
         return session != null
                 && session.getAttribute("user") != null
                 && !ROLE_GUEST.equalsIgnoreCase(getUserRole(session));
     }
 
-    /**
-     * Enforces login before purchase/checkout. Guests are redirected to the login
-     * page and returned to {@code returnTo} once signed in.
-     */
+    // Enforces login before purchase/checkout
     public static boolean requireLogin(HttpServletRequest request, HttpServletResponse response,
             String returnTo) throws IOException {
         HttpSession session = request.getSession(false);
@@ -177,9 +170,7 @@ public class LoginServlet extends HttpServlet {
         return false;
     }
 
-    /**
-     * Prevents browsers from serving cached authenticated pages via Back/Forward.
-     */
+    // Prevents browsers from serving cached authenticated pages via Back/Forward.
     public static void preventBackCache(HttpServletResponse response) {
         response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
         response.setHeader("Pragma", "no-cache");
