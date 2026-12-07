@@ -26,6 +26,7 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <base href="${pageContext.request.contextPath}/">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/base.css">
         <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/header.css">
         <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/footer.css">
         <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/auth.css">

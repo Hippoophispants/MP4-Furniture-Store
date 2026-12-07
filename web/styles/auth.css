@@ -1,44 +1,12 @@
+/* Auth & Status Pages (signin, signout, error, and errors pages */
 .visitor-counter {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin: 18px auto 0;
-    color: #5c5040;
-    font-family: Georgia, serif;
-    font-size: 15px;
-    letter-spacing: 0.08em;
-    white-space: nowrap;
-}
-
-.visitor-count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 140px;
-    height: 42px;
-    border: 1px solid #b89b66;
-    border-radius: 999px;
-    background: #1b1814;
-    color: #e2cb9d;
-    font-size: 15px;
-}
-
-body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-body > footer {
-    margin-top: auto;
+    margin-bottom: 0;
 }
 
 .status-wrapper {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex: 1;
     padding: 24px 16px;
 }
 
@@ -50,13 +18,12 @@ body > footer {
     background: linear-gradient(135deg, #ece4d6 0%, #e5dccb 100%);
     box-shadow: 0 12px 30px rgba(28, 24, 20, 0.08);
     color: #1c1814;
-    text-align: center;
     font-family: Georgia, serif;
+    text-align: center;
 }
 
 .status-card h1 {
     margin: 0 0 16px;
-    color: #1c1814;
     font-size: clamp(1.5rem, 2.5vw, 1.9rem);
     font-weight: 400;
     letter-spacing: 0.06em;
@@ -65,11 +32,10 @@ body > footer {
 .status-card p {
     margin: 0 0 24px;
     color: #4f4538;
-    font-family: Arial, sans-serif;
-    font-size: 0.95rem;
-    line-height: 1.5;
+    font: 0.95rem/1.5 Arial, sans-serif;
 }
 
+/* Actions & Buttons */
 .status-actions {
     display: flex;
     flex-wrap: wrap;
@@ -100,7 +66,7 @@ body > footer {
 }
 
 .status-btn.primary {
-    border: 1px solid #b89b66;
+    border-color: #b89b66;
     background: #1b1814;
     color: #f0e6d2;
 }
@@ -110,18 +76,21 @@ body > footer {
     border-color: #d8bd8a;
 }
 
-.auth-form {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-bottom: 18px;
-    text-align: left;
-    font-family: Arial, sans-serif;
-}
-
+/* Sign-In Form */
+.auth-form,
 .auth-field {
     display: flex;
     flex-direction: column;
+}
+
+.auth-form {
+    gap: 14px;
+    margin-bottom: 18px;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+.auth-field {
     gap: 6px;
 }
 
@@ -140,7 +109,6 @@ body > footer {
     color: #1c1814;
     font-size: 14px;
     outline: none;
-    box-sizing: border-box;
     transition: border-color 0.2s ease;
 }
 
@@ -155,22 +123,11 @@ body > footer {
     border-radius: 12px;
     background: #faf5ea;
     color: #3d3221;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
+    font: 13px Arial, sans-serif;
 }
 
+/* --- Responsive --- */
 @media (max-width: 520px) {
-    .visitor-counter {
-        gap: 6px;
-        font-size: 14px;
-    }
-
-    .visitor-count {
-        width: 72px;
-        height: 38px;
-        font-size: 14px;
-    }
-
     .status-card {
         padding: 28px 18px;
     }

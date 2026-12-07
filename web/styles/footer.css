@@ -1,11 +1,12 @@
-footer {
-    width: 100%;
-}
-
-.footer {
+/* Site Footer */
+.footer,
+.footer-info {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+}
+
+.footer {
     justify-content: space-between;
     gap: 8px 20px;
     width: 100%;
@@ -14,15 +15,11 @@ footer {
     border-top: 1px solid #ded4c2;
     background: #efe9dc;
     color: #7e705c;
-    font-family: Georgia, serif;
-    font-size: 13px;
+    font: 13px Georgia, serif;
     letter-spacing: 0.03em;
 }
 
 .footer-info {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     justify-content: center;
     gap: 8px 26px;
 }
@@ -39,11 +36,11 @@ footer {
     .footer {
         flex-direction: column;
         justify-content: center;
-        text-align: center;
         min-height: 58px;
         padding: 12px 16px;
         gap: 6px;
         font-size: 12px;
+        text-align: center;
     }
 
     .footer-info {
