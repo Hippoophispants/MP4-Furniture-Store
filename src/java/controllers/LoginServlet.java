@@ -60,9 +60,9 @@ public class LoginServlet extends HttpServlet {
             throws ServletException, IOException {
         preventBackCache(response);
 
-        String redirect = sanitizeRedirect(request.getParameter("redirect"));
-        if (redirect != null) {
-            request.getSession(true).setAttribute("redirectAfterLogin", redirect);
+        String redirect = request.getParameter("redirect");
+        if (redirect != null && !redirect.trim().isEmpty()) {
+            request.getSession(true).setAttribute("redirectAfterLogin", redirect.trim());
         }
 
         if (isLoggedIn(request.getSession(false))) {
@@ -100,7 +100,7 @@ public class LoginServlet extends HttpServlet {
         String target = null;
         CartClass guestCart = null;
         if (oldSession != null) {
-            target = sanitizeRedirect((String) oldSession.getAttribute("redirectAfterLogin"));
+            target = (String) oldSession.getAttribute("redirectAfterLogin");
             Object oldCart = oldSession.getAttribute("shoppingCart");
             if (oldCart instanceof CartClass) {
                 guestCart = (CartClass) oldCart;
@@ -126,8 +126,8 @@ public class LoginServlet extends HttpServlet {
         Map<String, String> savedDetails = AccountStoreClass.loadBuyerDetails(getServletContext(), username);
         session.setAttribute("buyerDetails", savedDetails);
 
-        if (target != null) {
-            response.sendRedirect(buildAppPath(request, target));
+        if (target != null && !target.trim().isEmpty()) {
+            response.sendRedirect(buildAppPath(request, target.trim()));
         } else {
             response.sendRedirect(buildAppPath(request, homePage));
         }
@@ -168,9 +168,8 @@ public class LoginServlet extends HttpServlet {
         }
 
         HttpSession guestSession = request.getSession(true);
-        String safeReturn = sanitizeRedirect(returnTo);
-        if (safeReturn != null) {
-            guestSession.setAttribute("redirectAfterLogin", safeReturn);
+        if (returnTo != null && !returnTo.trim().isEmpty()) {
+            guestSession.setAttribute("redirectAfterLogin", returnTo.trim());
         }
         guestSession.setAttribute("loginNotice", "Please sign in to complete your purchase.");
         preventBackCache(response);
@@ -190,22 +189,6 @@ public class LoginServlet extends HttpServlet {
     private static String getInitOrDefault(ServletConfig config, String name, String fallback) {
         String value = config.getInitParameter(name);
         return (value != null && !value.trim().isEmpty()) ? value.trim() : fallback;
-    }
-
-    private static String sanitizeRedirect(String path) {
-        if (path == null) {
-            return null;
-        }
-        String trimmed = path.trim();
-        if (trimmed.isEmpty()
-                || trimmed.startsWith("http://")
-                || trimmed.startsWith("https://")
-                || trimmed.startsWith("//")
-                || trimmed.contains("\r")
-                || trimmed.contains("\n")) {
-            return null;
-        }
-        return trimmed;
     }
 
     public static String buildAppPath(HttpServletRequest request, String path) {
