@@ -1,11 +1,11 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="java.util.List,controllers.CartControllerServlet.CartItem,controllers.OrderConfirmation,controllers.ProductsServlet.Product"%>
+<%@page import="java.util.List,controllers.CartControllerServlet.CartItem,controllers.OrderConfirmationClass,controllers.ProductsServlet.Product"%>
 <%
     if (!Boolean.TRUE.equals(request.getAttribute("checkoutReady"))) {
         request.getRequestDispatcher("/checkout").forward(request, response);
         return;
     }
-    OrderConfirmation orderConfirmation = (OrderConfirmation) request.getAttribute("orderConfirmation");
+    OrderConfirmationClass orderConfirmation = (OrderConfirmationClass) request.getAttribute("orderConfirmation");
     List<CartItem> confirmedItems = (List<CartItem>) request.getAttribute("confirmedItems");
     String formattedConfirmationTotal = (String) request.getAttribute("formattedConfirmationTotal");
     List<CartItem> cartItems = (List<CartItem>) request.getAttribute("cartItems");

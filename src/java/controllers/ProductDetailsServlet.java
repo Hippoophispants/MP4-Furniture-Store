@@ -1,7 +1,6 @@
 package controllers;
 
 import java.io.IOException;
-import java.util.List;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -23,20 +22,7 @@ public class ProductDetailsServlet extends HttpServlet {
             return;
         }
 
-        List<ProductsServlet.Product> products;
-        try {
-            products = ProductCatalog.load(getServletContext());
-        } catch (IOException ex) {
-            throw new ServletException("Unable to load the product catalog.", ex);
-        }
-
-        ProductsServlet.Product selectedProduct = null;
-        for (ProductsServlet.Product product : products) {
-            if (product.getId().equals(productId)) {
-                selectedProduct = product;
-                break;
-            }
-        }
+        ProductsServlet.Product selectedProduct = ProductCatalogClass.findById(getServletContext(), productId);
         if (selectedProduct == null) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND, "Product not found.");
             return;

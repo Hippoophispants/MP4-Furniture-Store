@@ -98,15 +98,13 @@ public class LoginServlet extends HttpServlet {
 
         HttpSession oldSession = request.getSession(false);
         String target = null;
-        CartServlet guestCart = null;
-        Boolean visitCounted = null;
+        CartClass guestCart = null;
         if (oldSession != null) {
             target = sanitizeRedirect((String) oldSession.getAttribute("redirectAfterLogin"));
             Object oldCart = oldSession.getAttribute("shoppingCart");
-            if (oldCart instanceof CartServlet) {
-                guestCart = (CartServlet) oldCart;
+            if (oldCart instanceof CartClass) {
+                guestCart = (CartClass) oldCart;
             }
-            visitCounted = (Boolean) oldSession.getAttribute(VisitorCounterServlet.SESSION_COUNTED_ATTR);
             oldSession.invalidate();
         }
 
@@ -115,22 +113,18 @@ public class LoginServlet extends HttpServlet {
         session.setAttribute("role", ROLE_CUSTOMER);
 
         // Load this account's saved cart and merge any items added before signing in
-        CartServlet accountCart = AccountStore.loadCart(getServletContext(), username);
+        CartClass accountCart = AccountStoreClass.loadCart(getServletContext(), username);
         if (guestCart != null && !guestCart.getQuantities().isEmpty()) {
             for (Map.Entry<String, Integer> entry : guestCart.getQuantities().entrySet()) {
                 accountCart.addProduct(entry.getKey(), entry.getValue());
             }
-            AccountStore.saveCart(getServletContext(), username, accountCart);
+            AccountStoreClass.saveCart(getServletContext(), username, accountCart);
         }
         session.setAttribute("shoppingCart", accountCart);
 
         // Load this account's saved checkout personal details
-        Map<String, String> savedDetails = AccountStore.loadBuyerDetails(getServletContext(), username);
+        Map<String, String> savedDetails = AccountStoreClass.loadBuyerDetails(getServletContext(), username);
         session.setAttribute("buyerDetails", savedDetails);
-
-        if (Boolean.TRUE.equals(visitCounted)) {
-            session.setAttribute(VisitorCounterServlet.SESSION_COUNTED_ATTR, Boolean.TRUE);
-        }
 
         if (target != null) {
             response.sendRedirect(buildAppPath(request, target));

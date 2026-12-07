@@ -23,16 +23,16 @@ public class ProductsServlet extends HttpServlet {
         private final String category;
         private final String imagePath;
         private final String description;
-        private final long priceCents;
+        private final double price;
 
         public Product(String id, String name, String category, String imagePath,
-                String description, long priceCents) {
+                String description, double price) {
             this.id = id;
             this.name = name;
             this.category = category;
             this.imagePath = imagePath;
             this.description = description;
-            this.priceCents = priceCents;
+            this.price = price;
         }
 
         public String getId() {
@@ -55,12 +55,12 @@ public class ProductsServlet extends HttpServlet {
             return description;
         }
 
-        public long getPriceCents() {
-            return priceCents;
+        public double getPrice() {
+            return price;
         }
 
         public String getFormattedPrice() {
-            return formatPrice(priceCents);
+            return formatPrice(price);
         }
 
         public String getEncodedId() {
@@ -71,14 +71,11 @@ public class ProductsServlet extends HttpServlet {
             }
         }
 
-        public static String formatPrice(long priceCents) {
-            long pesos = priceCents / 100;
-            long centavos = priceCents % 100;
-            String price = String.format(Locale.US, "%,d", pesos);
-            if (centavos != 0) {
-                price += String.format(Locale.US, ".%02d", centavos);
+        public static String formatPrice(double price) {
+            if (price % 1 == 0) {
+                return String.format(Locale.US, "₱%,.0f", price);
             }
-            return "₱" + price;
+            return String.format(Locale.US, "₱%,.2f", price);
         }
 
         public static String escapeHtml(String value) {
@@ -104,12 +101,7 @@ public class ProductsServlet extends HttpServlet {
         }
         searchQuery = searchQuery.trim();
 
-        List<Product> products;
-        try {
-            products = ProductCatalog.load(getServletContext());
-        } catch (IOException ex) {
-            throw new ServletException("Unable to load the product catalog.", ex);
-        }
+        List<Product> products = ProductCatalogClass.getProducts(getServletContext());
 
         if (!searchQuery.isEmpty()) {
             String normalizedQuery = searchQuery.toLowerCase(Locale.ROOT);

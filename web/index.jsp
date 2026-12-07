@@ -6,8 +6,10 @@
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="controllers.LoginServlet"%>
+<%@page import="controllers.VisitorCounterServlet"%>
 <%
     LoginServlet.preventBackCache(response);
+    VisitorCounterServlet.getOrCreateVisitorId(request, response);
 %>
 <!DOCTYPE html>
 <html>
@@ -22,8 +24,8 @@
     <body>
         <jsp:include page="header.jsp" />
         <jsp:include page="/visitor-counter" />
-        <div class="visitor-counter" aria-label="Website visits">
-            <span>WEBSITE VISITS:</span>
+        <div class="visitor-counter" aria-label="Website visitors">
+            <span>WEBSITE VISITORS:</span>
             <span class="visitor-count">${applicationScope.visitorCount}</span>
         </div>
 

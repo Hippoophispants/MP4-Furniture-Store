@@ -30,34 +30,33 @@ public class CheckoutServlet extends HttpServlet {
 
         HttpSession session = request.getSession(false);
         String signedInUser = String.valueOf(session.getAttribute("user"));
-        Map<String, ProductsServlet.Product> productsById = loadProductsById();
 
-        OrderConfirmation orderConfirmation = null;
+        OrderConfirmationClass orderConfirmation = null;
         List<CartItem> confirmedItems = new ArrayList<CartItem>();
         String formattedConfirmationTotal = "";
         if ("1".equals(request.getParameter("confirmed"))) {
             Object confirmationState = session.getAttribute("orderConfirmation");
-            if (confirmationState instanceof OrderConfirmation) {
-                orderConfirmation = (OrderConfirmation) confirmationState;
+            if (confirmationState instanceof OrderConfirmationClass) {
+                orderConfirmation = (OrderConfirmationClass) confirmationState;
                 session.removeAttribute("orderConfirmation");
-                confirmedItems = buildItems(orderConfirmation.getQuantities(), productsById);
-                formattedConfirmationTotal = ProductsServlet.Product.formatPrice(orderConfirmation.getTotalCents());
+                confirmedItems = CartControllerServlet.buildCartItems(getServletContext(), orderConfirmation.getQuantities());
+                formattedConfirmationTotal = ProductsServlet.Product.formatPrice(orderConfirmation.getTotal());
             }
         }
 
-        Map<String, String> savedDetails = AccountStore.loadBuyerDetails(getServletContext(), signedInUser);
+        Map<String, String> savedDetails = AccountStoreClass.loadBuyerDetails(getServletContext(), signedInUser);
         session.setAttribute("buyerDetails", savedDetails);
 
-        CartServlet cart = getCart(session);
-        List<CartItem> cartItems = buildItems(cart.getQuantities(), productsById);
-        long cartTotalCents = computeTotal(cart.getQuantities(), productsById);
+        CartClass cart = getCart(session);
+        List<CartItem> cartItems = CartControllerServlet.buildCartItems(getServletContext(), cart.getQuantities());
+        double cartTotal = CartControllerServlet.calculateTotal(cartItems);
 
         request.setAttribute("checkoutReady", Boolean.TRUE);
         request.setAttribute("orderConfirmation", orderConfirmation);
         request.setAttribute("confirmedItems", confirmedItems);
         request.setAttribute("formattedConfirmationTotal", formattedConfirmationTotal);
         request.setAttribute("cartItems", cartItems);
-        request.setAttribute("formattedCartTotal", ProductsServlet.Product.formatPrice(cartTotalCents));
+        request.setAttribute("formattedCartTotal", ProductsServlet.Product.formatPrice(cartTotal));
         request.setAttribute("savedName", detailValue(savedDetails, "name"));
         request.setAttribute("savedPhone", detailValue(savedDetails, "phone"));
         request.setAttribute("savedAddress", detailValue(savedDetails, "address"));
@@ -87,12 +86,12 @@ public class CheckoutServlet extends HttpServlet {
 
         if ("saveDetails".equals(action)) {
             session.setAttribute("buyerDetails", buyerDetails);
-            AccountStore.saveBuyerDetails(getServletContext(), signedInUser, buyerDetails);
+            AccountStoreClass.saveBuyerDetails(getServletContext(), signedInUser, buyerDetails);
             response.sendRedirect(request.getContextPath() + "/checkout?saved=1");
             return;
         }
 
-        CartServlet cart = getCart(session);
+        CartClass cart = getCart(session);
         Map<String, Integer> quantities = cart.getQuantities();
         if (quantities.isEmpty()) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Your cart is empty.");
@@ -106,77 +105,29 @@ public class CheckoutServlet extends HttpServlet {
             }
         }
 
-        Map<String, ProductsServlet.Product> productsById = loadProductsById();
-        long totalCents;
-        try {
-            totalCents = computeTotal(quantities, productsById);
-        } catch (ArithmeticException ex) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "The order total is too large.");
-            return;
-        }
+        List<CartItem> cartItems = CartControllerServlet.buildCartItems(getServletContext(), quantities);
+        double total = CartControllerServlet.calculateTotal(cartItems);
 
         String orderNumber = UUID.randomUUID().toString().substring(0, 8).toUpperCase(Locale.ROOT);
-        OrderConfirmation confirmation = new OrderConfirmation(orderNumber, buyerDetails, quantities, totalCents);
+        OrderConfirmationClass confirmation = new OrderConfirmationClass(orderNumber, buyerDetails, quantities, total);
         session.setAttribute("orderConfirmation", confirmation);
         session.removeAttribute("shoppingCart");
         session.setAttribute("buyerDetails", buyerDetails);
-        AccountStore.saveBuyerDetails(getServletContext(), signedInUser, buyerDetails);
-        AccountStore.clearCart(getServletContext(), signedInUser);
+        AccountStoreClass.saveBuyerDetails(getServletContext(), signedInUser, buyerDetails);
+        AccountStoreClass.clearCart(getServletContext(), signedInUser);
 
         response.sendRedirect(request.getContextPath() + "/checkout?confirmed=1");
     }
 
-    private Map<String, ProductsServlet.Product> loadProductsById() throws ServletException {
-        List<ProductsServlet.Product> products;
-        try {
-            products = ProductCatalog.load(getServletContext());
-        } catch (IOException ex) {
-            throw new ServletException("Unable to load the product catalog.", ex);
-        }
-        Map<String, ProductsServlet.Product> productsById = new LinkedHashMap<String, ProductsServlet.Product>();
-        for (ProductsServlet.Product product : products) {
-            productsById.put(product.getId(), product);
-        }
-        return productsById;
-    }
-
-    private CartServlet getCart(HttpSession session) throws ServletException {
+    private CartClass getCart(HttpSession session) throws ServletException {
         Object cartState = session.getAttribute("shoppingCart");
         if (cartState == null) {
-            return new CartServlet();
+            return new CartClass();
         }
-        if (cartState instanceof CartServlet) {
-            return (CartServlet) cartState;
+        if (cartState instanceof CartClass) {
+            return (CartClass) cartState;
         }
         throw new ServletException("Invalid shopping cart data in session.");
-    }
-
-    private List<CartItem> buildItems(Map<String, Integer> quantities, Map<String, ProductsServlet.Product> productsById)
-            throws ServletException {
-        List<CartItem> items = new ArrayList<CartItem>();
-        for (Map.Entry<String, Integer> entry : quantities.entrySet()) {
-            ProductsServlet.Product product = productsById.get(entry.getKey());
-            if (product == null) {
-                throw new ServletException("The shopping cart contains an unknown product.");
-            }
-            long subtotal = Math.multiplyExact(product.getPriceCents(), entry.getValue().longValue());
-            items.add(new CartItem(product, entry.getValue(), subtotal));
-        }
-        return items;
-    }
-
-    private long computeTotal(Map<String, Integer> quantities, Map<String, ProductsServlet.Product> productsById)
-            throws ServletException {
-        long totalCents = 0;
-        for (Map.Entry<String, Integer> entry : quantities.entrySet()) {
-            ProductsServlet.Product product = productsById.get(entry.getKey());
-            if (product == null) {
-                throw new ServletException("The shopping cart contains an unknown product.");
-            }
-            totalCents = Math.addExact(totalCents,
-                    Math.multiplyExact(product.getPriceCents(), entry.getValue().longValue()));
-        }
-        return totalCents;
     }
 
     private static String parameter(HttpServletRequest request, String name) {

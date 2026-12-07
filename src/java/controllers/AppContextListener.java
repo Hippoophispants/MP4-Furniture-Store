@@ -1,6 +1,8 @@
 package controllers;
 
+import java.io.IOException;
 import java.util.Date;
+import java.util.HashSet;
 import javax.servlet.ServletContext;
 import javax.servlet.ServletContextEvent;
 import javax.servlet.ServletContextListener;
@@ -14,8 +16,14 @@ public class AppContextListener implements ServletContextListener {
 
         ctx.setAttribute("appDate", now);
         ctx.setAttribute("mpId", "MP4");
+        ctx.setAttribute(VisitorCounterServlet.VISITOR_IDS_ATTR, new HashSet<String>());
         ctx.setAttribute(VisitorCounterServlet.VISITOR_COUNT_ATTR, 0);
-        AccountStore.init(ctx);
+        AccountStoreClass.init(ctx);
+        try {
+            ProductCatalogClass.load(ctx);
+        } catch (IOException ex) {
+            ctx.log("Unable to load product catalog at startup.", ex);
+        }
 
         String members = "ABAD, Emmanuel James / ABELLA, Chris Mackenzie / COSTALES, Joven Augustus";
         ctx.setAttribute("members", members);

@@ -44,12 +44,12 @@ public class LogoutServlet extends HttpServlet {
             if (LoginServlet.isLoggedIn(session)) {
                 String username = String.valueOf(session.getAttribute("user"));
                 Object cartObj = session.getAttribute("shoppingCart");
-                if (cartObj instanceof CartServlet) {
-                    AccountStore.saveCart(getServletContext(), username, (CartServlet) cartObj);
+                if (cartObj instanceof CartClass) {
+                    AccountStoreClass.saveCart(getServletContext(), username, (CartClass) cartObj);
                 }
                 Object detailsObj = session.getAttribute("buyerDetails");
                 if (detailsObj instanceof Map) {
-                    AccountStore.saveBuyerDetails(getServletContext(), username, (Map<String, String>) detailsObj);
+                    AccountStoreClass.saveBuyerDetails(getServletContext(), username, (Map<String, String>) detailsObj);
                 }
             }
             session.invalidate();

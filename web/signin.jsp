@@ -1,11 +1,13 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="controllers.LoginServlet"%>
+<%@page import="controllers.VisitorCounterServlet"%>
 <%
     LoginServlet.preventBackCache(response);
     if (LoginServlet.isLoggedIn(session)) {
         response.sendRedirect(LoginServlet.buildAppPath(request, "index.jsp"));
         return;
     }
+    VisitorCounterServlet.getOrCreateVisitorId(request, response);
     String loginNotice = (session != null) ? (String) session.getAttribute("loginNotice") : null;
     if (loginNotice != null) {
         session.removeAttribute("loginNotice");
@@ -24,8 +26,8 @@
     <body>
         <jsp:include page="header.jsp" />
         <jsp:include page="/visitor-counter" />
-        <div class="visitor-counter" aria-label="Website visits">
-            <span>WEBSITE VISITS:</span>
+        <div class="visitor-counter" aria-label="Website visitors">
+            <span>WEBSITE VISITORS:</span>
             <span class="visitor-count">${applicationScope.visitorCount}</span>
         </div>
 
