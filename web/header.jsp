@@ -9,6 +9,9 @@
     LoginServlet.preventBackCache(response);
 %>
 <header class="header">
+    <a href="index.jsp" class="brand-logo" aria-label="AAC Furniture Home">
+        <img src="<%= request.getContextPath() %>/assets/images/logo.png" alt="AAC Furniture" class="brand-logo-image">
+    </a>
     <div class="left bar">
         <div class="navigation">
             <div class="pages">
