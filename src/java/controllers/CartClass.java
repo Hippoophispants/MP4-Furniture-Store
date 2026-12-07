@@ -11,12 +11,22 @@ public class CartClass {
         addProduct(productId, 1);
     }
 
-    public void addProduct(String productId, int quantityToAdd) {
-        if (quantityToAdd < 1) {
+    public void addProduct(String productId, int quantity) {
+        if (quantity < 1) {
             throw new IllegalArgumentException("Quantity must be at least 1.");
         }
-        int quantity = quantities.containsKey(productId) ? quantities.get(productId) : 0;
-        quantities.put(productId, quantity + quantityToAdd);
+        quantities.put(productId, quantity);
+    }
+
+    public boolean updateQuantity(String productId, int quantity) {
+        if (quantity < 1) {
+            throw new IllegalArgumentException("Quantity must be at least 1.");
+        }
+        if (!quantities.containsKey(productId)) {
+            return false;
+        }
+        quantities.put(productId, quantity);
+        return true;
     }
 
     public boolean removeProduct(String productId) {

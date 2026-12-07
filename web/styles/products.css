@@ -374,6 +374,19 @@
     margin: 0;
 }
 
+.cart-quantity-form {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-quantity-input {
+    width: 68px;
+    min-height: 36px;
+    padding: 6px 10px;
+}
+
 .cart-remove-form {
     display: flex;
     flex-wrap: wrap;

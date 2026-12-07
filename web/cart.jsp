@@ -26,8 +26,11 @@
             <% if ("1".equals(request.getParameter("added"))) { %>
                 <p class="cart-notice" role="status">Product added to your cart.</p>
             <% } %>
+            <% if ("1".equals(request.getParameter("updated"))) { %>
+                <p class="cart-notice" role="status">Cart quantity updated.</p>
+            <% } %>
             <% if ("1".equals(request.getParameter("removed"))) { %>
-                <p class="cart-notice" role="status">Selected quantity removed from your cart.</p>
+                <p class="cart-notice" role="status">Item removed from your cart.</p>
             <% } %>
             <% if (cartItems.isEmpty()) { %>
                 <p class="cart-empty">Your cart is empty.</p>
@@ -55,14 +58,18 @@
                                         </div>
                                     </td>
                                     <td><%= product.getFormattedPrice() %></td>
-                                    <td><%= item.getQuantity() %></td>
+                                    <td>
+                                        <form class="cart-quantity-form" action="./cart" method="post">
+                                            <input type="hidden" name="action" value="update">
+                                            <input type="hidden" name="id" value="<%= Product.escapeHtml(product.getId()) %>">
+                                            <input class="quantity-input cart-quantity-input" id="quantity-<%= Product.escapeHtml(product.getId()) %>" type="number" name="quantity" min="1" value="<%= item.getQuantity() %>" aria-label="Quantity for <%= Product.escapeHtml(product.getName()) %>" required>
+                                        </form>
+                                    </td>
                                     <td><%= item.getFormattedSubtotal() %></td>
                                     <td>
                                         <form class="cart-remove-form" action="./cart" method="post">
                                             <input type="hidden" name="action" value="remove">
                                             <input type="hidden" name="id" value="<%= Product.escapeHtml(product.getId()) %>">
-                                            <label class="cart-remove-label" for="remove-quantity-<%= Product.escapeHtml(product.getId()) %>">Remove:</label>
-                                            <input class="quantity-input cart-remove-quantity" id="remove-quantity-<%= Product.escapeHtml(product.getId()) %>" type="number" name="quantity" min="1" max="<%= item.getQuantity() %>" value="1" required>
                                             <button class="cart-remove-button" type="submit">Remove</button>
                                         </form>
                                     </td>
@@ -85,5 +92,18 @@
             <% } %>
         </main>
         <jsp:include page="footer.jsp" />
+        <script>
+            document.querySelectorAll(".cart-quantity-input").forEach(function (input) {
+                input.addEventListener("change", function () {
+                    var qty = parseInt(input.value, 10);
+                    if (isNaN(qty) || qty < 1) {
+                        input.value = input.defaultValue;
+                        return;
+                    }
+                    input.value = qty;
+                    input.form.submit();
+                });
+            });
+        </script>
     </body>
 </html>

@@ -96,18 +96,39 @@ public class CartControllerServlet extends HttpServlet {
             return;
         }
 
-        if ("remove".equals(action)) {
+        if ("update".equals(action)) {
             int requestedQuantity = parseQuantity(request.getParameter("quantity"), response);
             if (requestedQuantity < 1) {
                 return;
             }
 
-            boolean removed;
-            try {
-                removed = cart.removeProduct(productId, requestedQuantity);
-            } catch (IllegalArgumentException ex) {
-                response.sendError(HttpServletResponse.SC_BAD_REQUEST, ex.getMessage());
+            boolean updated = cart.updateQuantity(productId, requestedQuantity);
+            if (!updated) {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Product is not in the cart.");
                 return;
+            }
+
+            saveIfLoggedIn(session, cart);
+            response.sendRedirect(request.getContextPath() + "/cart?updated=1");
+            return;
+        }
+
+        if ("remove".equals(action)) {
+            String quantityParam = request.getParameter("quantity");
+            boolean removed;
+            if (quantityParam == null || quantityParam.trim().isEmpty()) {
+                removed = cart.removeProduct(productId);
+            } else {
+                int requestedQuantity = parseQuantity(quantityParam, response);
+                if (requestedQuantity < 1) {
+                    return;
+                }
+                try {
+                    removed = cart.removeProduct(productId, requestedQuantity);
+                } catch (IllegalArgumentException ex) {
+                    response.sendError(HttpServletResponse.SC_BAD_REQUEST, ex.getMessage());
+                    return;
+                }
             }
             if (!removed) {
                 response.sendError(HttpServletResponse.SC_NOT_FOUND, "Product is not in the cart.");
